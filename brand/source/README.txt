@@ -4,7 +4,7 @@ The statement and solution in that file are our own wording.
 
 build.js starts this service on 127.0.0.1, asks it for both emails and stops it. It sends no mail.
 
-Needs Node 18 or later, pnpm, ffmpeg, lsof and a Chrome or headless shell. From the repository root:
+Needs Node 18 or later, pnpm, ffmpeg and a Chrome or headless shell. From the repository root:
 
   pnpm install --frozen-lockfile
   cd brand/source

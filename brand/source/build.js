@@ -1,6 +1,5 @@
 // Runs this service, asks it for the Two Sum email with and without a solution and draws both into the banner.
 const fs = require('fs');
-const net = require('net');
 const path = require('path');
 const { execFileSync, spawn } = require('child_process');
 const { pathToFileURL } = require('url');
@@ -10,43 +9,35 @@ const root = path.join(__dirname, '../..');
 const out = path.join(__dirname, 'out');
 const HOST = '127.0.0.1';
 
-const freePort = () => new Promise((resolve) => {
-  const server = net.createServer().listen(0, HOST, () => {
-    const { port } = server.address();
-    server.close(() => resolve(port));
-  });
-});
-
-async function listening(port, service, log) {
-  for (let tries = 0; tries < 120; tries++) {
-    if (service.exitCode !== null) throw new Error(`The service stopped. See ${log}`);
-    const open = await new Promise((resolve) => {
-      const socket = net.connect(port, HOST, () => { socket.destroy(); resolve(true); });
-      socket.on('error', () => resolve(false));
-    });
-    if (open) return;
-    await new Promise((resolve) => setTimeout(resolve, 500));
-  }
-  throw new Error(`Nothing listens on port ${port}. See ${log}`);
-}
+// server.js takes no address and would listen on every one, so the app is started directly. It takes a
+// free port and prints the address it got, which is where the requests go.
+const SERVICE = `
+require('@babel/register')({ presets: ['@babel/preset-env', '@babel/preset-react'] });
+const server = require('./src/app').listen(0, '${HOST}', () => {
+  const { address, port } = server.address();
+  console.log('listening on http://' + address + ':' + port);
+});`;
 
 async function emails() {
   const problem = require('./two-sum.json');
-  const port = await freePort();
-  const log = path.join(out, 'service.log');
-  const fd = fs.openSync(log, 'w');
-  // server.js takes no address and would listen on every one, so the app is started directly.
-  const service = spawn(process.execPath, ['-e',
-    `require('@babel/register')({presets:['@babel/preset-env','@babel/preset-react']});require('./src/app').listen(${port},'${HOST}')`],
   // Only PATH and HOME, so a developer's own settings never reach the service or the email it draws.
-  { cwd: root, env: { PATH: process.env.PATH, HOME: process.env.HOME }, stdio: ['ignore', fd, fd] });
-  fs.closeSync(fd);
+  const service = spawn(process.execPath, ['-e', SERVICE],
+    { cwd: root, env: { PATH: process.env.PATH, HOME: process.env.HOME }, stdio: ['ignore', 'pipe', 'inherit'] });
   try {
-    await listening(port, service, log);
-    console.log(execFileSync('lsof', ['-nP', '-a', '-p', String(service.pid), '-iTCP', '-sTCP:LISTEN'], { encoding: 'utf8' }).trim());
+    const url = await new Promise((resolve, reject) => {
+      let printed = '';
+      service.stdout.on('data', (chunk) => {
+        printed += chunk;
+        const line = printed.match(/listening on (http:\S+)\n/);
+        if (line) resolve(line[1]);
+      });
+      service.on('error', reject);
+      service.on('exit', (code) => reject(new Error(`The service stopped with code ${code}`)));
+    });
+    console.log(`service listening on ${url}`);
 
     const generate = async (body) => {
-      const response = await fetch(`http://${HOST}:${port}/api/v1/email/generate`, {
+      const response = await fetch(`${url}/api/v1/email/generate`, {
         method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify(body),
       });
       const html = await response.text();
@@ -115,6 +106,7 @@ function chrome() {
   fs.mkdirSync(out, { recursive: true });
   const returned = await emails();
 
+  let total = 0;
   const browser = await puppeteer.launch({ executablePath: chrome(), headless: 'shell', args: ['--allow-file-access-from-files', '--hide-scrollbars'] });
   try {
     const tab = await browser.newPage();
@@ -167,20 +159,22 @@ function chrome() {
       last = `${String(frames++).padStart(2, '0')}.png`;
       await shot(index, scroll, path.join(out, last));
       list += `file '${last}'\nduration ${seconds}\n`;
+      total += seconds;
     };
     await frame(0, 0, 2.8);
     // The second email starts at the top, then scrolls to its solution.
     await frame(1, 0, 0.8);
     for (const part of [0.15, 0.4, 0.65, 0.85]) await frame(1, Math.round(part * solutionAt), 0.1);
     await frame(1, solutionAt, 3);
-    // ffmpeg's concat reader ignores the last duration unless the frame is listed again.
+    // ffmpeg's concat reader ignores the last duration unless the frame is listed again. The repeat
+    // also holds that long a second time, so ffmpeg is stopped at the sum of the durations.
     fs.writeFileSync(path.join(out, 'frames.txt'), `${list}file '${last}'\n`);
   } finally {
     await browser.close();
   }
   execFileSync('ffmpeg', ['-y', '-loglevel', 'error', '-f', 'concat', '-i', path.join(out, 'frames.txt'), '-vf',
     'fps=10,split[a][b];[a]palettegen=max_colors=96:stats_mode=diff[p];[b][p]paletteuse=dither=none:diff_mode=rectangle',
-    path.join(root, 'brand/banner.gif')]);
+    '-t', total.toFixed(1), path.join(root, 'brand/banner.gif')]);
   console.log('wrote brand/banner.png and brand/banner.gif');
 })().catch((error) => {
   console.error(error.message);
