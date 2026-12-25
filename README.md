@@ -85,6 +85,12 @@ Run the Docker container.
 docker compose up
 ```
 
+The compose file publishes port 3000 on `127.0.0.1` only, so the service answers on this computer and not on the network.
+
+### Rate limit
+
+Each IP address may make 100 requests to the service every 15 minutes. A request to `/api/v1/email/generate` with a non-empty `unsubscribeToken` query parameter, which is how a daily email is requested, is not counted, so this limit never refuses a daily email. Other requests, such as open sample reads, still count.
+
 ## Running Tests
 
 Run the checks with [Bellows](https://github.com/cinderwood-labs/bellows), which reads `.bellows.yml`:
