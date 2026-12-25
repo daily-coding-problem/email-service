@@ -1,0 +1,6 @@
+{
+  "title": "Two Sum",
+  "link": "https://leetcode.com/problems/two-sum",
+  "content": "<p>You are given a list of integers <code>nums</code> and an integer <code>target</code>. Return the <strong>positions of two numbers</strong> that add up to <code>target</code>.</p><p>Exactly one pair works, and you may not use the same element twice.</p><p><strong>Example 1:</strong></p><p><strong>Input:</strong> <code>nums = [2,7,11,15], target = 9</code></p><p><strong>Output:</strong> <code>[0,1]</code></p><p><strong>Example 2:</strong></p><p><strong>Input:</strong> <code>nums = [3,2,4], target = 6</code></p><p><strong>Output:</strong> <code>[1,2]</code></p>",
+  "solution": "<h4>Solution</h4><p>Remember where each number was seen. For each new number, look for the one that completes the target.</p><pre>def two_sum(nums, target):\n    seen = {}\n\n    for i, num in enumerate(nums):\n        if target - num in seen:\n            return [seen[target - num], i]\n\n        seen[num] = i\n\n    return []</pre>"
+}
