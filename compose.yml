@@ -11,14 +11,3 @@ services:
             - .:/usr/src/app
             - /usr/src/app/node_modules
         command: npm start
-
-    github-action-jest-tests:
-        build: .
-        container_name: jest-tests
-        image: jest-tests:latest
-        environment:
-            NODE_ENV: test
-        volumes:
-            - .:/usr/src/app
-            - /usr/src/app/node_modules
-        command: npm test
