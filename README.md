@@ -1,4 +1,4 @@
-# Email Generation Service [![Run Jest Tests](https://github.com/daily-coding-problem/email-service/actions/workflows/jest-tests.yml/badge.svg)](https://github.com/daily-coding-problem/email-service/actions/workflows/jest-tests.yml)
+# Email Generation Service
 [![License: PolyForm Shield 1.0.0](https://img.shields.io/badge/License-PolyForm%20Shield%201.0.0-blue.svg)](https://polyformproject.org/licenses/shield/1.0.0/)
 
 ![Docker](https://img.shields.io/badge/-Docker-2496ED?style=flat-square&logo=Docker&logoColor=white)
@@ -17,7 +17,6 @@ An application that provides an API service for generating HTML email templates.
 - [Installation](#installation)
 - [Usage](#usage)
 - [Running Tests](#running-tests)
-	- [Test the GitHub Actions via _Docker_](#test-the-github-actions-via-_docker_)
 - [API Documentation](#api-documentation)
 - [License](#license)
 
@@ -75,19 +74,15 @@ docker compose up
 
 ## Running Tests
 
-Run the tests with the following command:
+Run the checks with [Bellows](https://github.com/cinderwood-labs/bellows), which reads `.bellows.yml`:
 
 ```sh
-npm test
+bellows verify --repository daily-coding-problem/email-service --base origin/main --profile local
 ```
 
-### Test the GitHub Actions via _Docker_
+The command installs the dependencies with `pnpm install --frozen-lockfile` and runs the 2 Jest tests with `pnpm test`, on Node 18 from the Flox environment in `.flox/`. It needs Bellows and Flox installed on your computer.
 
-To test the GitHub Actions via _Docker_, execute the following:
-
-```sh
-docker compose down -v && docker compose up --build github-action-jest-tests
-```
+The GitHub Actions workflow it replaces ran the same tests on an Ubuntu runner, on pushes and pull requests to `main`, and showed its result beside each pull request. The Bellows command does none of that: nothing runs on its own, it runs on your computer only, and you run it before you push.
 
 ## API Documentation
 

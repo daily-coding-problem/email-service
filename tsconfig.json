@@ -1,0 +1,11 @@
+{
+	"compilerOptions": {
+		"allowJs": true,
+		"jsx": "react-jsx",
+		"noEmit": true,
+		"skipLibCheck": true,
+		"target": "ES2020",
+		"module": "nodenext"
+	},
+	"include": ["server.js", "src/**/*.js", "emails/**/*.jsx"]
+}
