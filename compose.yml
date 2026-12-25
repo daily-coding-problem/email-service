@@ -4,7 +4,7 @@ services:
         container_name: email-service
         image: email-service:latest
         ports:
-            - "3000:3000"
+            - "127.0.0.1:3000:3000"
         environment:
             NODE_ENV: production
         volumes:
