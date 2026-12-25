@@ -80,7 +80,9 @@ Run the checks with [Bellows](https://github.com/cinderwood-labs/bellows), which
 bellows verify --repository daily-coding-problem/email-service --base origin/main --profile local
 ```
 
-The command installs the dependencies with `pnpm install --frozen-lockfile` and runs the 2 Jest tests with `pnpm test`, on Node 18 from the Flox environment in `.flox/`. It needs Bellows and Flox installed on your computer.
+The command installs the dependencies with `pnpm install --frozen-lockfile`, then runs the Jest tests with `pnpm test`. The tests run on Node 18 from the Flox environment in `.flox/`. It needs Bellows and Flox installed on your computer.
+
+To run only the tests, without Bellows, run `npm test` after `pnpm install`.
 
 The GitHub Actions workflow it replaces ran the same tests on an Ubuntu runner, on pushes and pull requests to `main`, and showed its result beside each pull request. The Bellows command does none of that: nothing runs on its own, it runs on your computer only, and you run it before you push.
 
