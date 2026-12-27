@@ -12,53 +12,86 @@
 		}
 	],
 	"paths": {
-		"/generate-email": {
+		"/api/v1/email/generate": {
 			"post": {
 				"summary": "Generate an email",
-				"description": "Generates an email based on the provided content",
+				"description": "Returns a problem as a finished HTML email. With a solution, the email leads with it and repeats the problem below.",
+				"parameters": [
+					{
+						"name": "unsubscribeToken",
+						"in": "query",
+						"required": false,
+						"description": "The subscriber's token for the unsubscribe link. Without it, the link leads nowhere, as in a sample.",
+						"schema": {
+							"type": "string"
+						}
+					}
+				],
 				"requestBody": {
+					"required": true,
 					"content": {
 						"application/json": {
 							"schema": {
 								"type": "object",
 								"properties": {
-									"problemTitle": {
-										"type": "string"
-									},
-									"problemLink": {
-										"type": "string"
-									},
-									"problemContent": {
-										"type": "string"
-									},
-									"solutionContent": {
+									"title": {
 										"type": "string",
+										"description": "The problem's title"
+									},
+									"link": {
+										"type": "string",
+										"description": "The problem's address on LeetCode"
+									},
+									"content": {
+										"type": "string",
+										"description": "The problem as HTML"
+									},
+									"solution": {
+										"type": "string",
+										"description": "The solution as HTML. Code in <pre><code class=\"language-python\"> is highlighted.",
 										"nullable": true
+									},
+									"difficulty": {
+										"type": "string",
+										"description": "Such as Easy",
+										"nullable": true
+									},
+									"questionId": {
+										"type": "integer",
+										"description": "The problem's number on LeetCode",
+										"nullable": true
+									},
+									"topics": {
+										"type": "array",
+										"description": "Shown only with a solution, because they hint at it",
+										"nullable": true,
+										"items": {
+											"type": "string"
+										}
 									}
 								},
-								"required": ["problemTitle", "problemLink", "problemContent", "solutionContent"]
+								"required": [
+									"title",
+									"link",
+									"content"
+								]
 							}
 						}
 					}
 				},
 				"responses": {
 					"200": {
-						"description": "Successful response",
+						"description": "The email",
 						"content": {
-							"application/json": {
+							"text/html": {
 								"schema": {
-									"type": "object",
-									"properties": {
-										"html": {
-											"type": "string"
-										}
-									}
+									"type": "string"
 								}
 							}
 						}
 					},
 					"400": {
-						"description": "Invalid input data"
+						"description": "The title, link or content is missing"
 					}
 				}
 			}

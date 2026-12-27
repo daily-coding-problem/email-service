@@ -12,7 +12,6 @@
 <p>
   <a href="server.js"><img src="https://img.shields.io/badge/Express-server-FFCDB8?style=flat-square&labelColor=17121F&logo=express&logoColor=FFCDB8" alt="Runs on Express"></a>
   <a href="emails"><img src="https://img.shields.io/badge/React%20Email-templates-FFCDB8?style=flat-square&labelColor=17121F&logo=react&logoColor=FFCDB8" alt="Templates in React Email"></a>
-  <a href="emails"><img src="https://img.shields.io/badge/Tailwind%20CSS-styles-FFCDB8?style=flat-square&labelColor=17121F&logo=tailwindcss&logoColor=FFCDB8" alt="Styled with Tailwind CSS"></a>
   <a href="jest.config.js"><img src="https://img.shields.io/badge/Jest-tests-FFCDB8?style=flat-square&labelColor=17121F&logo=jest&logoColor=FFCDB8" alt="Tested with Jest"></a>
   <a href="Dockerfile"><img src="https://img.shields.io/badge/Docker-run-FFCDB8?style=flat-square&labelColor=17121F&logo=docker&logoColor=FFCDB8" alt="Runs in Docker"></a>
   <a href=".flox/env/manifest.toml"><img src="https://img.shields.io/badge/Flox-dev%20env-FFCDB8?style=flat-square&labelColor=17121F" alt="Developed and checked with Flox"></a>
@@ -21,7 +20,7 @@
 
 Turns a problem into a finished HTML email, with its solution when you send one.
 
-An application that provides an API service for generating HTML email templates. The service is built using Express.js and React, with Tailwind CSS for styling. It allows clients to submit problem descriptions, and the service will generate a complete HTML email using React components.
+An application that provides an API service for generating HTML email templates. The service is built using Express.js and React. It allows clients to submit problem descriptions, and the service will generate a complete HTML email using React components.
 
 ## Table of Contents
 
@@ -35,16 +34,23 @@ An application that provides an API service for generating HTML email templates.
 
 ## Project Overview
 
-This project is a back-end service built with Express.js and React, using Tailwind CSS for styling. It is designed to generate HTML emails based on input data provided by clients. The service can be used as a standalone microservice or integrated into larger systems that require email generation functionality.
+This project is a back-end service built with Express.js and React. It is designed to generate HTML emails based on input data provided by clients. The service can be used as a standalone microservice or integrated into larger systems that require email generation functionality.
 
 ## Features
 
 - **API for Email Generation**
 	- Submit problem data and generate styled HTML emails.
-	- Optional solution content in emails.
+	- Show the difficulty, the problem's number and its topics when they are sent.
+	- Lead with the solution when one is sent, with its code highlighted, and repeat the problem below it.
 - **React-based Email Templates**
 	- Modularized components for easy customization.
-	- Tailwind CSS for consistent and responsive styling.
+	- Every style is written on its element, because many mail apps drop style sheets.
+
+The solution is HTML. Code in `<pre><code class="language-python">`, which is what a Markdown code block becomes, is highlighted. The languages are listed in [`emails/highlight.js`](emails/highlight.js); code in any other language is shown in the same box in one color.
+
+The email names its difficulty and number, and keeps the topics for the solution, because a topic such as "Hash Table" gives the approach away.
+
+The unsubscribe link is marked `rel="unsubscribe"`. The [mail service](https://github.com/daily-coding-problem/mail-service) reads its address from there for the mail app's own unsubscribe button, so keep the mark when you change the footer.
 
 ## Installation
 

@@ -17,9 +17,6 @@ importers:
       '@react-email/render':
         specifier: ^1.0.1
         version: 1.0.1(react-dom@18.3.1(react@18.3.1))(react@18.3.1)
-      '@react-email/tailwind':
-        specifier: ^0.1.0
-        version: 0.1.0(react@18.3.1)
       axios:
         specifier: ^1.7.7
         version: 1.7.7
@@ -32,12 +29,18 @@ importers:
       helmet:
         specifier: ^7.1.0
         version: 7.1.0
+      htmlparser2:
+        specifier: 8.0.2
+        version: 8.0.2
       nodemon:
         specifier: ^3.1.4
         version: 3.1.4
       portfinder:
         specifier: ^1.0.32
         version: 1.0.32
+      prismjs:
+        specifier: 1.29.0
+        version: 1.29.0
       react:
         specifier: ^18.3.1
         version: 18.3.1

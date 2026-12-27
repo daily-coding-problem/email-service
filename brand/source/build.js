@@ -52,8 +52,8 @@ async function emails() {
 }
 
 const items = [
-  { label: 'Problem email', caption: 'Lays out the statement, examples and link' },
-  { label: 'With a solution', caption: 'Adds the worked solution below the problem' },
+  { label: 'Problem email', caption: 'Lays out the difficulty, link and statement' },
+  { label: 'With a solution', caption: 'Leads with the solution, its code highlighted' },
 ];
 
 const font = (file) => pathToFileURL(require.resolve(file)).href;
@@ -127,12 +127,10 @@ function chrome() {
       await open(`email-${i}.html`, html);
       if (i === 1) {
         const top = await tab.evaluate(() => {
-          const heading = [...document.querySelectorAll('h4')].find((h) => h.textContent === 'Solution');
-          if (!heading) return null;
-          // The window starts at the problem's last line, so the solution reads as added below it
-          // and no line is cut in half under the window bar.
-          const before = [...document.querySelectorAll('p')].filter((p) => p.compareDocumentPosition(heading) & Node.DOCUMENT_POSITION_FOLLOWING);
-          return before.pop().getBoundingClientRect().top + window.scrollY - 10;
+          const code = document.querySelector('.code');
+          if (!code) return null;
+          // The window starts at the solution's first heading, so the code and what it does are both in view.
+          return document.querySelector('h2').getBoundingClientRect().top + window.scrollY - 16;
         });
         if (top === null) throw new Error('The email with a solution does not show it');
         solutionAt = Math.round(top * scale);
