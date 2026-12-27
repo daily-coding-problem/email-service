@@ -10,13 +10,13 @@
 </p>
 
 <p>
-  <a href="server.js"><img src="https://img.shields.io/badge/Express-server-DDD7F4?style=flat-square&labelColor=211B42&logo=express&logoColor=DDD7F4" alt="Runs on Express"></a>
-  <a href="emails"><img src="https://img.shields.io/badge/React%20Email-templates-DDD7F4?style=flat-square&labelColor=211B42&logo=react&logoColor=DDD7F4" alt="Templates in React Email"></a>
-  <a href="emails"><img src="https://img.shields.io/badge/Tailwind%20CSS-styles-DDD7F4?style=flat-square&labelColor=211B42&logo=tailwindcss&logoColor=DDD7F4" alt="Styled with Tailwind CSS"></a>
-  <a href="jest.config.js"><img src="https://img.shields.io/badge/Jest-tests-DDD7F4?style=flat-square&labelColor=211B42&logo=jest&logoColor=DDD7F4" alt="Tested with Jest"></a>
-  <a href="Dockerfile"><img src="https://img.shields.io/badge/Docker-run-DDD7F4?style=flat-square&labelColor=211B42&logo=docker&logoColor=DDD7F4" alt="Runs in Docker"></a>
-  <a href=".flox/env/manifest.toml"><img src="https://img.shields.io/badge/Flox-dev%20env-DDD7F4?style=flat-square&labelColor=211B42" alt="Developed and checked with Flox"></a>
-  <a href="LICENSE"><img src="https://img.shields.io/badge/PolyForm%20Shield%201.0.0-license-DDD7F4?style=flat-square&labelColor=211B42" alt="PolyForm Shield 1.0.0 license"></a>
+  <a href="server.js"><img src="https://img.shields.io/badge/Express-server-FFCDB8?style=flat-square&labelColor=17121F&logo=express&logoColor=FFCDB8" alt="Runs on Express"></a>
+  <a href="emails"><img src="https://img.shields.io/badge/React%20Email-templates-FFCDB8?style=flat-square&labelColor=17121F&logo=react&logoColor=FFCDB8" alt="Templates in React Email"></a>
+  <a href="emails"><img src="https://img.shields.io/badge/Tailwind%20CSS-styles-FFCDB8?style=flat-square&labelColor=17121F&logo=tailwindcss&logoColor=FFCDB8" alt="Styled with Tailwind CSS"></a>
+  <a href="jest.config.js"><img src="https://img.shields.io/badge/Jest-tests-FFCDB8?style=flat-square&labelColor=17121F&logo=jest&logoColor=FFCDB8" alt="Tested with Jest"></a>
+  <a href="Dockerfile"><img src="https://img.shields.io/badge/Docker-run-FFCDB8?style=flat-square&labelColor=17121F&logo=docker&logoColor=FFCDB8" alt="Runs in Docker"></a>
+  <a href=".flox/env/manifest.toml"><img src="https://img.shields.io/badge/Flox-dev%20env-FFCDB8?style=flat-square&labelColor=17121F" alt="Developed and checked with Flox"></a>
+  <a href="LICENSE"><img src="https://img.shields.io/badge/PolyForm%20Shield%201.0.0-license-FFCDB8?style=flat-square&labelColor=17121F" alt="PolyForm Shield 1.0.0 license"></a>
 </p>
 
 Turns a problem into a finished HTML email, with its solution when you send one.

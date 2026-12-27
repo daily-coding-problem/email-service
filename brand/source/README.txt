@@ -14,6 +14,7 @@ Needs Node 18 or later, pnpm, ffmpeg and a Chrome or headless shell. From the re
 CHROME=/path/to/chrome names the browser; otherwise the headless shell Playwright installed is used.
 
 Banner: 1600 x 800, shown at 800 wide.
-Colors: paper F7F5FF, ink 211B42, muted 615A7E, rule DDD7F4, violet 5145DD.
-Badges in the README: flat-square, label 211B42, value and logo DDD7F4.
-avatar.png is the Daily Coding Problem organisation's unchanged avatar.
+Colors: paper FFCDB8, ink 17121F, violet 5145DD.
+Badges in the README: flat-square, label 17121F, value and logo FFCDB8.
+avatar.png is the Daily Coding Problem organisation's avatar.
+The Libre Franklin font is under the SIL Open Font License, in LibreFranklin-OFL.txt.
