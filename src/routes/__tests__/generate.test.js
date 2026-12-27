@@ -1,3 +1,4 @@
+const { once } = require('events');
 const request = require('supertest');
 const app = require('../../app');
 
@@ -6,9 +7,20 @@ jest.mock('@react-email/render', () => ({
 	render: jest.fn(() => '<div>Mocked HTML</div>'),
 }));
 
+let server;
+
+// Bound to 127.0.0.1 so that no other program can answer on the same port;
+// rate-limit.test.js explains how that happens when supertest gets the app.
+beforeAll(async () => {
+	server = app.listen(0, '127.0.0.1');
+	await once(server, 'listening');
+});
+
+afterAll(() => new Promise((resolve) => server.close(resolve)));
+
 describe('POST /email/generate', () => {
 	it('should return 200 and generate HTML when valid data is sent', async () => {
-		const response = await request(app)
+		const response = await request(server)
 			.post('/api/v1/email/generate')
 			.send({
 				title: 'Sample Problem',
@@ -23,7 +35,7 @@ describe('POST /email/generate', () => {
 	});
 
 	it('should return 400 when missing required fields', async () => {
-		const response = await request(app)
+		const response = await request(server)
 			.post('/api/v1/email/generate')
 			.send({
 				title: 'Sample Problem',
